@@ -1,8 +1,42 @@
 # Document Assistant
 
-Ask questions about five sample invoices, contracts and claims in a terminal.
-The assistant can look up a fact, summarize a document, or calculate from its
+[![CI](https://github.com/Arivudainambi03/doc-assitance-project/actions/workflows/ci.yml/badge.svg)](https://github.com/Arivudainambi03/doc-assitance-project/actions/workflows/ci.yml)
+![Python 3.11](https://img.shields.io/badge/python-3.11-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
+
+A terminal assistant, built with [LangGraph](https://langchain-ai.github.io/langgraph/)
+and OpenAI models, that answers questions about five sample invoices, contracts
+and claims. It can look up a fact, summarize a document, or calculate from its
 figures. The document reader accepts registered IDs, not paths to local files.
+
+## Features
+
+- **Intent routing:** a classifier sends each question to a Q&A, summarization
+  or calculation agent.
+- **Tool use:** document search (keyword, type, amount filters), document reader,
+  collection statistics and a safe arithmetic calculator.
+- **Safe calculator:** expressions are parsed to an AST and limited to numbers
+  and `+ - * /`; names and calls are rejected.
+- **Conversation memory:** a LangGraph checkpointer keeps context across turns,
+  so follow-ups such as "that invoice" work within a session.
+- **Structured outputs:** Pydantic schemas for intents and agent responses.
+- **Audit trail:** every tool call is written to `logs/`, and each session to
+  `sessions/`.
+
+## Project structure
+
+```text
+main.py              interactive CLI (/help, /docs, /quit)
+src/
+  assistant.py       DocumentAssistant: sessions, workflow invocation, persistence
+  agent.py           LangGraph state, nodes and workflow
+  prompts.py         system prompts per intent
+  schemas.py         Pydantic models (intent, responses, session state)
+  retrieval.py       in-memory sample documents and retrieval methods
+  tools.py           LangChain tools and the tool-call logger
+tests/               offline pytest suite (no API key needed)
+logs/, sessions/     example output from a recorded run
+```
 
 ## Run it (Windows PowerShell)
 
@@ -61,6 +95,16 @@ separate disk record, not a durable graph checkpoint.
   their own response schema; the memory node requests `summary` and
   `document_ids`. Validation checks shape and bounds, not factual accuracy:
   check facts against the document and numerical results against the tool log.
+
+## Run the tests
+
+The tests cover the retriever, the calculator and the tools. They need no API
+key or network access.
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
 
 ## Verify the assistant
 
@@ -162,3 +206,7 @@ the prompt in the verification list above covers it.
 4. **Session files grow quickly.** Each saved turn is a snapshot of the whole
    accumulated state, so the 8-turn session file is about 445 KB and only its
    last entry is complete.
+
+## License
+
+Released under the [MIT License](./LICENSE).

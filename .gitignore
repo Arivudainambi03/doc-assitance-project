@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+check.txt
+.pytest_cache/
+.ruff_cache/
+sessions/*
+!sessions/.gitkeep
+!sessions/6060ddf2-b538-4a90-a69c-4543e95f196e.json
+logs/*.json
+!logs/tool_usage_20261130_063917.json
+CLAUDE.md

@@ -120,17 +120,15 @@ class DocumentAssistant:
         if not self.current_session:
             raise ValueError("No active session. Call start_session() first.")
         
-        #TODO: Complete the config dictionary to set the thread_ud, llm, and tools to the workflow
-        # Refer to README.md Task 2.6 for details
+        # The session ID doubles as the graph thread ID so follow-ups share checkpoints
         config = {
             "configurable": {
-                "thread_id": self.current_session.session_id,  # TODO: Set this to the session id of the current sessions
-                "llm": self.llm,  # TODO Set this to the LLM instance (self.llm)
-                "tools": self.tools,  # TODO Set this to the list of tools
+                "thread_id": self.current_session.session_id,
+                "llm": self.llm,
+                "tools": self.tools,
             }
         }
 
-        
         initial_state: AgentState = {
             "messages": [],
             "user_input": user_input,

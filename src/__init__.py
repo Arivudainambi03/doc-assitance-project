@@ -1,0 +1,1 @@
+"""Document Assistant application package."""

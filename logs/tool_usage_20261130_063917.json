@@ -1,0 +1,106 @@
+[
+  {
+    "timestamp": "2026-11-30T06:39:55.976743",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "INV-001"
+    },
+    "output": "{'found': True, 'doc_type': 'invoice'}"
+  },
+  {
+    "timestamp": "2026-11-30T06:40:44.794671",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "INV-002"
+    },
+    "output": "{'found': True, 'doc_type': 'invoice'}"
+  },
+  {
+    "timestamp": "2026-11-30T06:41:21.226847",
+    "tool_name": "document_search",
+    "input": {
+      "query": "amounts over $50000",
+      "search_type": "keyword",
+      "doc_type": null,
+      "min_amount": null,
+      "max_amount": null,
+      "comparison": "over",
+      "amount": 50000.0
+    },
+    "output": "{'results_count': 0}"
+  },
+  {
+    "timestamp": "2026-11-30T06:41:47.368850",
+    "tool_name": "document_search",
+    "input": {
+      "query": "insurance claims",
+      "search_type": "type",
+      "doc_type": "claim",
+      "min_amount": null,
+      "max_amount": null,
+      "comparison": null,
+      "amount": null
+    },
+    "output": "{'results_count': 1}"
+  },
+  {
+    "timestamp": "2026-11-30T06:42:43.201276",
+    "tool_name": "document_search",
+    "input": {
+      "query": "healthcare partners",
+      "search_type": "keyword",
+      "doc_type": null,
+      "min_amount": null,
+      "max_amount": null,
+      "comparison": null,
+      "amount": null
+    },
+    "output": "{'results_count': 1}"
+  },
+  {
+    "timestamp": "2026-11-30T06:43:31.305597",
+    "tool_name": "document_search",
+    "input": {
+      "query": "contracts",
+      "search_type": "type",
+      "doc_type": "contract",
+      "min_amount": null,
+      "max_amount": null,
+      "comparison": null,
+      "amount": null
+    },
+    "output": "{'results_count': 1}"
+  },
+  {
+    "timestamp": "2026-11-30T06:43:32.298809",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "CON-001"
+    },
+    "output": "{'found': True, 'doc_type': 'contract'}"
+  },
+  {
+    "timestamp": "2026-11-30T06:44:23.131611",
+    "tool_name": "calculator",
+    "input": {
+      "expression": "0.15 * 180000"
+    },
+    "output": "27000.0"
+  },
+  {
+    "timestamp": "2026-11-30T06:45:45.215250",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "INV-001"
+    },
+    "output": "{'found': True, 'doc_type': 'invoice'}"
+  },
+  {
+    "timestamp": "2026-11-30T06:45:45.216910",
+    "tool_name": "document_reader",
+    "input": {
+      "doc_id": "INV-002"
+    },
+    "output": "{'found': True, 'doc_type': 'invoice'}"
+  }
+]
